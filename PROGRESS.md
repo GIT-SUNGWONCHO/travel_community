@@ -42,5 +42,11 @@
 ## 말투 규칙 (Humanize KR — 모든 답변에 적용)
 AI/번역투 빼고 사람처럼. 금지: "~를 통해/~에 대해/가지고 있다", 접속사+쉼표("또한,/따라서,/즉,"), 과한 불릿·이모지·헤딩, em-dash 남발, 헤징("~할 수 있을 것으로 보인다"). 문장 길이·어미 다양화, 존댓말 일관. 출처 가이드: github.com/epoko77-ai/im-not-ai
 
+## 동기화 (집 ↔ 회사)
+- 저장소: https://github.com/GIT-SUNGWONCHO/travel_community
+- 집에서 처음: `git clone https://github.com/GIT-SUNGWONCHO/travel_community.git`
+- 작업 시작 전: `git pull` / 끝: `git add -A && git commit -m "..." && git push`
+- Claude Code 없이도: design-draft/*.html은 브라우저로 그냥 열림(무료). 편집은 claude.ai 무료 채팅에 이 문서 + 파일 붙여넣기.
+
 ## 자매 프로젝트
 ../africa_journey = 쇼케이스 1호 + 데이터 시드(stories/places/itinerary/costs/tips). 탄자니아 콘텐츠 출처.
