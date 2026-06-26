@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>탄자니아 · 여행 한 건 — 디자인 초안 (Airbnb 하우스)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+/* =====================================================================
+   DESIGN TOKENS  (Airbnb 하우스 — 그대로 미래의 tokens.css)
+   ===================================================================== */
+:root{
+  /* color */
+  --coral:#FF385C; --coral-dark:#E00B41; --coral-soft:#FFF1F3;
+  --ink:#222222; --ink-2:#484848; --muted:#717171; --faint:#B0B0B0;
+  --bg:#FFFFFF; --surface:#F7F7F7; --surface-2:#F1F1F1;
+  --line:#DDDDDD; --line-2:#EBEBEB;
+  --savanna:#C9892F; --savanna-2:#E8A94B; --ocean:#1E88A8; --ocean-2:#3FB6C9;
+  /* type */
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  /* radius */
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:24px; --r-pill:999px;
+  /* shadow */
+  --sh-1:0 1px 2px rgba(0,0,0,.08);
+  --sh-2:0 6px 16px rgba(0,0,0,.12);
+  --sh-3:0 10px 30px rgba(0,0,0,.18);
+  /* layout */
+  --maxw:1040px; --read:720px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--coral);text-transform:uppercase}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 22px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.sec{padding:64px 0;border-top:1px solid var(--line-2)}
+.muted{color:var(--muted)}
+
+/* ---------- top nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em}
+.brand .dot{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--coral),#FF7A8A)}
+.brand small{font-weight:600;color:var(--faint);font-size:12px;letter-spacing:.02em}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+.icon-btn:hover{box-shadow:var(--sh-1);background:var(--surface)}
+.btn-primary{height:42px;padding:0 18px;border:none;border-radius:var(--r-pill);background:var(--coral);color:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:.15s}
+.btn-primary:hover{background:var(--coral-dark);box-shadow:var(--sh-2)}
+
+/* ---------- hero / 커버 ---------- */
+.hero{position:relative;height:78vh;min-height:540px;color:#fff;display:flex;align-items:flex-end;
+  background:
+   radial-gradient(120% 80% at 70% 10%,rgba(255,255,255,.18),transparent 50%),
+   linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.0) 30%,rgba(0,0,0,.55) 100%),
+   linear-gradient(135deg,#C9892F 0%,#A86A22 38%,#1E88A8 100%);
+}
+.hero .ph-tag{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.8);background:rgba(0,0,0,.25);padding:5px 12px;border-radius:var(--r-pill);backdrop-filter:blur(4px)}
+.hero-inner{width:100%;padding-bottom:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font-size:13px;font-weight:600;padding:6px 13px;border-radius:var(--r-pill);background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(4px)}
+.hero h1{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1.02;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .sub{margin-top:12px;font-size:19px;font-weight:500;color:rgba(255,255,255,.92)}
+.hero-bottom{margin-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.author{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FF7A8A,var(--coral));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;border:2px solid rgba(255,255,255,.7)}
+.author .who{font-weight:700}
+.author .when{font-size:13px;color:rgba(255,255,255,.78)}
+.hero-cta{display:flex;gap:10px}
+.ghost{height:46px;padding:0 18px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
+.ghost:hover{background:rgba(255,255,255,.22)}
+.take{height:46px;padding:0 22px;border-radius:var(--r-pill);border:none;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}
+.take:hover{box-shadow:var(--sh-3)}
+
+/* ---------- stat bar ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line-2);border-radius:var(--r-l);overflow:hidden;margin-top:-34px;position:relative;z-index:5;background:#fff;box-shadow:var(--sh-2)}
+.stat{padding:20px 22px;border-right:1px solid var(--line-2)}
+.stat:last-child{border-right:none}
+.stat .k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.stat .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.02em}
+.stat .v small{font-size:13px;font-weight:600;color:var(--muted)}
+
+/* ---------- 미디어 / 스토리 ---------- */
+.rail{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.story{flex:0 0 200px;scroll-snap-align:start;border-radius:var(--r-l);overflow:hidden;position:relative;height:300px;cursor:pointer;box-shadow:var(--sh-1);transition:.2s}
+.story:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.story .cv{position:absolute;inset:0}
+.story.s-savanna .cv{background:linear-gradient(160deg,#E8A94B,#A86A22)}
+.story.s-ocean .cv{background:linear-gradient(160deg,#3FB6C9,#15637A)}
+.story .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.story .em{position:absolute;top:14px;left:14px;font-size:26px}
+.story .cap{position:absolute;left:14px;right:14px;bottom:14px;color:#fff}
+.story .cap .t{font-weight:800;font-size:17px}
+.story .cap .d{font-size:12.5px;color:rgba(255,255,255,.85);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ring{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+
+/* ---------- 장소 / WHERE ---------- */
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
+.place{border:1px solid var(--line-2);border-radius:var(--r-l);overflow:hidden;background:#fff;transition:.2s}
+.place:hover{box-shadow:var(--sh-2);transform:translateY(-3px)}
+.place .top{height:130px;position:relative;display:flex;align-items:flex-end;padding:12px}
+.place.mainland .top{background:linear-gradient(150deg,#E8A94B,#A86A22)}
+.place.island .top{background:linear-gradient(150deg,#3FB6C9,#15637A)}
+.place .pin{font-size:24px}
+.place .body{padding:14px 15px 16px}
+.place .nm{font-weight:800;font-size:17px}
+.place .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--coral);margin-top:2px}
+.place .sm{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.45}
+.place ul{margin:10px 0 0;padding-left:0;list-style:none}
+.place li{font-size:12.5px;color:var(--muted);padding-left:16px;position:relative;margin-top:4px}
+.place li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+
+/* ---------- 일정 / ITINERARY ---------- */
+.tl{max-width:var(--read);margin:0 auto}
+.day{display:grid;grid-template-columns:62px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-2)}
+.day:last-child{border-bottom:none}
+.daynum{text-align:center}
+.daynum .n{width:46px;height:46px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin:0 auto}
+.daynum .dt{font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:600}
+.day .c .rg{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:var(--r-pill);margin-bottom:7px}
+.rg.move{background:var(--surface-2);color:var(--muted)}
+.rg.safari{background:#FBEEDB;color:#A86A22}
+.rg.zanzibar{background:#E2F4F8;color:#15637A}
+.day .c h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.day .c p{font-size:14px;color:var(--ink-2);margin-top:5px}
+.day .c .hotel{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);padding:5px 11px;border-radius:var(--r-pill)}
+
+/* ---------- 견적 / BUDGET ---------- */
+.budget{max-width:var(--read);margin:0 auto}
+.brow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.brow .ic{width:38px;height:38px;border-radius:11px;background:var(--coral-soft);display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+.brow .mt{flex:1;min-width:0}
+.brow .mt .it{font-weight:700;font-size:14.5px}
+.brow .mt .nt{font-size:12.5px;color:var(--muted);margin-top:2px}
+.brow .am{font-weight:800;font-size:15px;white-space:nowrap}
+.btotal{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding:22px;border-radius:var(--r-l);background:var(--ink);color:#fff}
+.btotal .lab{font-weight:600;color:rgba(255,255,255,.8)}
+.btotal .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.btotal .pp{font-size:13px;color:rgba(255,255,255,.7);margin-top:3px}
+.basis{font-size:12.5px;color:var(--faint);margin-top:14px;text-align:center}
+
+/* ---------- 꿀팁 / TIPS ---------- */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tip{border:1px solid var(--line-2);border-radius:var(--r-l);padding:18px;background:#fff;transition:.2s}
+.tip:hover{box-shadow:var(--sh-2)}
+.tip .cat{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.tip h4{font-size:16px;font-weight:800;margin-top:7px}
+.tip p{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.tip .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tip .pricetag,.tip .contact{font-size:12px;font-weight:700;padding:5px 10px;border-radius:var(--r-pill)}
+.tip .pricetag{background:var(--coral-soft);color:var(--coral-dark)}
+.tip .contact{background:var(--surface);color:var(--ink-2)}
+
+/* ---------- final CTA ---------- */
+.cta{margin:0 0 0;padding:74px 0;text-align:center;background:linear-gradient(135deg,#FFF1F3,#F7F7F7)}
+.cta h3{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.cta p{color:var(--muted);margin-top:10px;font-size:16px}
+.cta .row{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+footer{padding:34px 0;text-align:center;color:var(--faint);font-size:13px}
+
+/* sticky mobile action (always on) */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line-2);display:none}
+.dock .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.dock .p{font-weight:800}.dock .p small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+
+@media(max-width:760px){
+  .hero h1{font-size:42px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-2)}
+  .nav-actions .icon-btn{display:none}
+  .dock{display:block}
+  body{padding-bottom:66px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav"><div class="wrap">
+  <div class="brand"><span class="dot"></span> 여행 한 건 <small>(가칭)</small></div>
+  <div class="nav-actions">
+    <button class="icon-btn">♡ 저장</button>
+    <button class="icon-btn">⤴ 공유</button>
+    <button class="btn-primary">담아가기</button>
+  </div>
+</div></nav>
+
+<!-- ===== HERO / 커버 ===== -->
+<header class="hero">
+  <div class="ph-tag">＊ 커버 영상/사진 자리 — 지금은 디자인 초안(그라데이션 플레이스홀더)</div>
+  <div class="wrap hero-inner">
+    <div class="chips">
+      <span class="chip"># 사파리</span><span class="chip"># 휴양</span>
+      <span class="chip"># 신혼여행</span><span class="chip"># 대자연</span><span class="chip"># 인생여행</span>
+    </div>
+    <h1>탄자니아</h1>
+    <div class="sub">세렝게티 사파리 + 잔지바르 · 11박 13일의 통짜 기록</div>
+    <div class="hero-bottom">
+      <div class="author">
+        <div class="avatar">S</div>
+        <div><div class="who">성원 ✶</div><div class="when">2026.06 다녀옴</div></div>
+      </div>
+      <div class="hero-cta">
+        <button class="ghost">⤴ 공유</button>
+        <button class="take">＋ 내 여행으로 담아가기</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ===== STAT BAR ===== -->
+  <div class="stats">
+    <div class="stat"><div class="k">기간</div><div class="v">11박 13일</div></div>
+    <div class="stat"><div class="k">지역</div><div class="v">세렝게티<small> · 잔지바르</small></div></div>
+    <div class="stat"><div class="k">총예산 (2인)</div><div class="v">₩18.5M<small> · 1인 9.2M</small></div></div>
+    <div class="stat"><div class="k">베스트</div><div class="v">빅5 + 인도양<small></small></div></div>
+  </div>
+</div>
+
+<!-- ===== 미디어 / STORIES ===== -->
+<section class="sec" id="stories"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Stories</span><h2>그날의 하이라이트</h2></div>
+  <div class="rail">
+    <div class="story s-savanna"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">✈️</div><div class="cap"><div class="t">가는 길</div><div class="d">인천공항 새벽, 설렘 반 긴장 반. 진짜 아프리카 가는 거야?</div></div></div>
+    <div class="story s-savanna"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">🦁</div><div class="cap"><div class="t">세렝게티</div><div class="d">차 바로 옆에 사자가 누워있음. 우리 둘 다 숨도 못 쉬는 중</div></div></div>
+    <div class="story s-savanna"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">🌋</div><div class="cap"><div class="t">응고롱고로</div><div class="d">멀리 코뿔소! 이걸로 빅5 다 봄 ㅋㅋ</div></div></div>
+    <div class="story s-savanna"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">🌌</div><div class="cap"><div class="t">캠프 & 밤하늘</div><div class="d">고개 들었더니 별이 쏟아짐. 인생 밤하늘 갱신</div></div></div>
+    <div class="story s-ocean"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">🏝️</div><div class="cap"><div class="t">능귀 해변</div><div class="d">물 색깔 실화? 보정 1도 안 함</div></div></div>
+    <div class="story s-ocean"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">🌆</div><div class="cap"><div class="t">스톤타운</div><div class="d">향신료 냄새 가득한 골목, 길 잃는 게 여행인 동네</div></div></div>
+    <div class="story s-ocean"><div class="cv"></div><div class="scrim"></div><div class="ring">▶</div><div class="em">🍤</div><div class="cap"><div class="t">먹킷리스트</div><div class="d">바다 위 The Rock, 밀물이라 배 타고 들어감 ㅋㅋ</div></div></div>
+  </div>
+</div></section>
+
+<!-- ===== 장소 / WHERE ===== -->
+<section class="sec" id="where"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Where</span><h2>어디를 갔나</h2></div>
+  <div class="places">
+    <div class="place mainland"><div class="top"><span class="pin">🦁</span></div><div class="body"><div class="nm">세렝게티</div><span class="tg">빅5의 무대</span><div class="sm">끝없는 황금빛 초원. 다큐에서 보던 그 장면이 차 문 밖에서 실시간으로 펼쳐진다.</div><ul><li>빅5 — 사자·표범·코끼리·버팔로·코뿔소</li><li>누 대이동과 기린·치타·하이에나</li><li>열기구 사파리·나이트 게임드라이브</li></ul></div></div>
+    <div class="place mainland"><div class="top"><span class="pin">🌋</span></div><div class="body"><div class="nm">응고롱고로</div><span class="tg">세계 최대 분화구</span><div class="sm">거대한 화산 분화구 안에 야생이 통째로 모여 사는 비현실적인 생태계.</div><ul><li>분화구 바닥으로 하강</li><li>흑코뿔소·사자·하마 밀집</li><li>핑크빛 홍학 호수</li></ul></div></div>
+    <div class="place island"><div class="top"><span class="pin">🏖️</span></div><div class="body"><div class="nm">능귀</div><span class="tg">북부 해변 리조트</span><div class="sm">에메랄드빛 인도양. 사파리로 방전된 몸을 충전하는 휴양과 액티비티의 중심.</div><ul><li>올인클루시브 리조트</li><li>돌고래 투어 & 스노클링</li><li>바다 위 물속 승마</li></ul></div></div>
+    <div class="place island"><div class="top"><span class="pin">🕌</span></div><div class="body"><div class="nm">스톤타운</div><span class="tg">유네스코 구시가지</span><div class="sm">향신료 냄새 가득한 미로 같은 골목. 아랍·인도·아프리카가 섞인 잔지바르의 심장.</div><ul><li>향신료 투어</li><li>기념품 쇼핑 천국</li><li>다우선 석양 크루즈</li></ul></div></div>
+  </div>
+</div></section>
+
+<!-- ===== 일정 / ITINERARY ===== -->
+<section class="sec" id="itinerary"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Itinerary</span><h2>11박 13일, 하루하루</h2></div>
+  <div class="tl">
+    <div class="day"><div class="daynum"><div class="n">2</div><div class="dt">6/8 월</div></div><div class="c"><span class="rg safari">사파리</span><h4>킬리만자로 도착 → 첨카온천 → 아루샤</h4><p>공항에서 환전·가이드 미팅, 첨카온천 물놀이.</p><span class="hotel">🛏 Forest Hill Hotel</span></div></div>
+    <div class="day"><div class="daynum"><div class="n">4</div><div class="dt">6/10 수</div></div><div class="c"><span class="rg safari">사파리</span><h4>세렝게티 국립공원</h4><p>응고롱고로 고원 경유, 마사이 보마 방문. 끝없는 초원에서 빅5 탐색, 저녁 게임드라이브.</p><span class="hotel">🛏 Anantya Camp</span></div></div>
+    <div class="day"><div class="daynum"><div class="n">6</div><div class="dt">6/12 금</div></div><div class="c"><span class="rg safari">사파리</span><h4>응고롱고로 분화구</h4><p>분화구 바닥으로 하강, 6~7시간 사파리. 흑코뿔소·사자·하마.</p><span class="hotel">🛏 Forest Hill Hotel</span></div></div>
+    <div class="day"><div class="daynum"><div class="n">7</div><div class="dt">6/13 토</div></div><div class="c"><span class="rg move">이동</span><h4>아루샤 → 잔지바르 (스톤타운)</h4><p>오전 국내선으로 섬 이동. 스톤타운 도착, 야시장.</p><span class="hotel">🛏 Kisiwa House</span></div></div>
+    <div class="day"><div class="daynum"><div class="n">9</div><div class="dt">6/15 월</div></div><div class="c"><span class="rg zanzibar">잔지바르</span><h4>능귀(Nungwi) 이동</h4><p>북부 해변 리조트로 이동. 숙소 즐기기·수영·테니스.</p><span class="hotel">🛏 the mora zanzibar</span></div></div>
+    <div class="day"><div class="daynum"><div class="n">12</div><div class="dt">6/18 목</div></div><div class="c"><span class="rg zanzibar">잔지바르</span><h4>능귀</h4><p>스카이다이빙(오전), 승마(오후).</p><span class="hotel">🛏 the mora zanzibar</span></div></div>
+  </div>
+  <p class="basis">＊ 전체 14일 중 일부만 표시한 초안 — 실제 페이지에선 day 1~14 전체 + 펼치기</p>
+</div></section>
+
+<!-- ===== 견적 / BUDGET ===== -->
+<section class="sec" id="budget"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Budget</span><h2>이 여행, 얼마 들었나</h2></div>
+  <div class="budget">
+    <div class="brow"><div class="ic">✈️</div><div class="mt"><div class="it">국제선 (인천↔킬리만자로, 경유)</div><div class="nt">2인 합산</div></div><div class="am">₩4,430,000</div></div>
+    <div class="brow"><div class="ic">🦁</div><div class="mt"><div class="it">세렝게티 6일 빅5 사파리</div><div class="nt">가이드·차량·숙소·식사·입장료·팁 · Meru Slopes</div></div><div class="am">₩8,700,000</div></div>
+    <div class="brow"><div class="ic">🏝️</div><div class="mt"><div class="it">잔지바르 숙소</div><div class="nt">스톤타운 2박 + 능귀 리조트 4박</div></div><div class="am">₩2,500,000</div></div>
+    <div class="brow"><div class="ic">🪂</div><div class="mt"><div class="it">스카이다이빙</div><div class="nt">2인</div></div><div class="am">₩1,200,000</div></div>
+    <div class="brow"><div class="ic">🐬</div><div class="mt"><div class="it">투어 (돌고래·향신료 등)</div><div class="nt"></div></div><div class="am">₩800,000</div></div>
+    <div class="btotal"><div><div class="lab">총합 · 2인 기준</div><div class="pp">1인 약 ₩9,241,300</div></div><div class="big">₩18,482,600</div></div>
+    <p class="basis">＊ 2026년 6월 기준 러프 견적 · 현지 지출은 USD 환산</p>
+  </div>
+</div></section>
+
+<!-- ===== 꿀팁 / TIPS ===== -->
+<section class="sec" id="tips"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Real Tips</span><h2>다녀온 사람만 아는 것</h2></div>
+  <div class="tips">
+    <div class="tip"><div class="cat">Transport · 이동</div><h4>스톤타운 택시는 왓츠앱으로</h4><p>믿을 만한 기사 한 명 잡아두면 여행 내내 편해요. 공항·시내 픽업 미리 흥정 가능.</p><div class="meta"><span class="pricetag">공항→시내 $15~20</span><span class="contact">💬 WhatsApp +255 …</span></div></div>
+    <div class="tip"><div class="cat">Haggle · 흥정</div><h4>기념품 흥정 적정가</h4><p>부른 가격의 30~40%에서 시작. 캉가·향신료·목각은 묶음으로 사면 단가 확 내려감.</p><div class="meta"><span class="pricetag">제시가의 ~40%</span></div></div>
+    <div class="tip"><div class="cat">Money · 팁</div><h4>사파리 가이드 팁 기준</h4><p>가이드 하루 $20~25/팀이 통상. 마지막 날 봉투에 담아 한 번에 전달이 깔끔.</p><div class="meta"><span class="pricetag">가이드 $20~25/일</span></div></div>
+    <div class="tip"><div class="cat">Prep · 준비</div><h4>유심 / 비자 / 예방접종</h4><p>비자는 도착 전 e-Visa, 황열병 접종증명 챙기기. 유심은 공항보다 시내가 쌈.</p><div class="meta"><span class="contact">e-Visa $50/인</span><span class="contact">황열 접종증명 필수</span></div></div>
+  </div>
+</div></section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="cta">
+  <h3>이 여행이 마음에 들었다면</h3>
+  <p>일정·견적·꿀팁을 그대로 내 여행으로 담아가 편집하세요.</p>
+  <div class="row">
+    <button class="btn-primary" style="height:50px;padding:0 26px;font-size:16px">＋ 내 여행으로 담아가기</button>
+    <button class="icon-btn" style="height:50px">⤴ 친구에게 공유</button>
+  </div>
+</section>
+
+<footer>여행 한 건 (가칭) · 디자인 초안 — Airbnb 하우스 스타일 · seed: africa_journey</footer>
+
+<!-- mobile dock -->
+<div class="dock"><div class="wrap">
+  <div class="p">₩9.2M <small>1인 · 11박13일</small></div>
+  <button class="btn-primary">＋ 담아가기</button>
+</div></div>
+
+</body>
+</html>

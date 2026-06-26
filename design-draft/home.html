@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tripx — 홈 (반응형)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#0E0E10;--ink-2:#2B2B2E;--muted:#8C887F;--faint:#B7B3AB;
+  --paper:#FFFFFF;--cream:#F4F2ED;--cream-2:#ECE9E2;--line:#E6E3DC;--line-2:#F0EDE6;--coral:#ff5a4d;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+  --r-s:6px;--r-m:10px;--r-l:14px;--r-pill:999px;--sh-1:0 1px 2px rgba(0,0,0,.06);--sh-2:0 12px 32px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;padding-bottom:64px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+
+/* ===== top bar ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.nav .in{display:flex;align-items:center;gap:12px;height:56px;max-width:1200px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand .dot{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#caa24f,#3fb0c9)}
+.sp{flex:1}
+.search{display:none;flex:1;max-width:420px;align-items:center;gap:9px;height:40px;padding:0 15px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;color:var(--muted);font-size:14px}
+.navlinks{display:none;gap:4px}
+.navlinks a{padding:9px 13px;border-radius:var(--r-pill);font-weight:700;font-size:14px;color:var(--ink-2)}
+.navlinks a.active{color:var(--ink)}
+.icon{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3fb0c9,#caa24f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:14px}
+.create-top{display:none;height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--ink);color:#fff;border:none;font-weight:800;font-size:14px;cursor:pointer}
+
+/* ===== hero map ===== */
+.heromap{position:relative;height:440px;background:radial-gradient(120% 90% at 50% 42%,#16202e,#0a0b0f 66%);color:#fff;overflow:hidden}
+.mapview{position:absolute;inset:0}
+.plane{position:absolute;left:50%;top:54%;width:1500px;height:720px;transform:translate(-50%,-50%);will-change:transform;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.blob{position:absolute;border-radius:48% 52% 50% 50%/52% 50% 50% 48%;filter:blur(24px);opacity:.42}
+.rlabel{position:absolute;z-index:2;font-size:12px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.4);text-transform:uppercase;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;text-align:center;z-index:3}
+.pin .head{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(4px);transition:.16s}
+.pin:hover .head{background:#fff;color:#0b0c10;transform:scale(1.12)}
+.pin .cnt{position:absolute;margin-left:24px;margin-top:-8px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff5a4d;color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.pin .lbl{margin-top:6px;font-size:11.5px;font-weight:700;background:rgba(0,0,0,.42);padding:3px 9px;border-radius:var(--r-pill);white-space:nowrap;backdrop-filter:blur(4px)}
+.copy{position:absolute;top:30px;left:0;right:0;z-index:6;pointer-events:none}
+.copy .in{max-width:1200px;margin:0 auto;padding:0 18px}
+.copy .kick{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.copy h1{font-size:clamp(30px,8vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:12px;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.copy p{color:rgba(255,255,255,.74);margin-top:10px;font-size:14.5px;max-width:440px}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:7;font-size:11.5px;color:rgba(255,255,255,.6);background:rgba(0,0,0,.32);padding:7px 13px;border-radius:var(--r-pill);backdrop-filter:blur(6px);white-space:nowrap}
+.stagehit{position:absolute;inset:0;z-index:4;cursor:grab}.stagehit:active{cursor:grabbing}
+
+/* ===== filter ===== */
+.filter{position:sticky;top:56px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:13px 0;border-bottom:1px solid var(--line-2)}
+.tags{display:flex;gap:8px;overflow-x:auto;max-width:1200px;margin:0 auto;padding:0 16px}.tags::-webkit-scrollbar{display:none}
+.tag{flex:0 0 auto;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-pill);font-weight:700;font-size:13px;color:var(--ink-2);background:#fff;cursor:pointer;white-space:nowrap}
+.tag.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ===== featured ===== */
+.feat{margin:18px 0 8px;position:relative;border-radius:16px;overflow:hidden;height:240px;cursor:pointer}
+.feat .mf{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.feat .mf i:nth-child(1){background:linear-gradient(140deg,#caa24f,#7d5417)}
+.feat .mf i:nth-child(2){background:linear-gradient(140deg,#d98b3f,#8a3f1d)}
+.feat .mf i:nth-child(3){background:linear-gradient(140deg,#3fb0c9,#15506a)}
+.feat .mf i:nth-child(4){background:linear-gradient(140deg,#9c7b3a,#3a2a12)}
+.feat .grade{position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,10,16,.74),rgba(8,10,16,.25) 60%,rgba(8,10,16,.5))}
+.feat .body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.feat .pill{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);padding:5px 11px;border-radius:var(--r-pill);margin-bottom:11px}
+.feat h2{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.feat .sub{font-size:13.5px;color:rgba(255,255,255,.9);margin-top:6px}
+.feat .row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:rgba(255,255,255,.85);flex-wrap:wrap}
+.feat .row .av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#3fb0c9,#caa24f);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;border:1.5px solid rgba(255,255,255,.6)}
+
+/* ===== feed ===== */
+.sec-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px}
+.sec-row h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sec-row a{font-size:13px;font-weight:700;color:var(--muted)}
+.feed{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:14px 0 30px}
+.card{cursor:pointer}
+.card .cov{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3}
+.card .cov .img{position:absolute;inset:0;transition:.4s}
+.card:hover .cov .img{transform:scale(1.05)}
+.card .cov .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,.16),transparent 40%,rgba(8,10,16,.28))}
+.card .cov .toptag{position:absolute;top:9px;left:9px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.34);padding:4px 9px;border-radius:var(--r-pill);backdrop-filter:blur(4px)}
+.card .cov .save{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.card .meta{padding:10px 2px 0}
+.card h3{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.card .loc{font-size:12px;color:var(--muted);margin-top:3px}
+.card .band{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--cream);padding:4px 9px;border-radius:var(--r-pill)}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.card .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.card .who .av{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff}
+.card .stat{font-size:11px;color:var(--muted);font-weight:600}
+
+/* ===== bottom nav (mobile) ===== */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:70;height:62px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line-2);display:flex}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.bn .i{font-size:19px}
+.bn.on{color:var(--ink)}
+.bn.center .i{width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;margin-top:-18px;box-shadow:0 6px 16px rgba(255,90,77,.4)}
+.bn.center{color:var(--coral);font-weight:800}
+
+footer{padding:24px 0;border-top:1px solid var(--line-2);text-align:center;color:var(--faint);font-size:12px}
+
+/* ===== desktop ===== */
+@media(min-width:820px){
+  body{padding-bottom:0}
+  .wrap{padding:0 28px}
+  .nav .in{height:64px;gap:18px}
+  .search{display:flex}.navlinks{display:flex;margin-left:auto}.create-top{display:inline-flex}
+  .m-only{display:none}
+  .heromap{height:600px}
+  .copy{top:46px}.copy p{font-size:16px;max-width:520px}
+  .filter{top:64px}
+  .feat{height:340px;margin:30px 0 8px;border-radius:18px}
+  .feat .body{padding:30px}.feat h2{font-size:36px}.feat .sub{font-size:15px}
+  .sec-row h2{font-size:21px}
+  .feed{grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:22px;padding:24px 0 70px}
+  .card h3{font-size:16px}
+  .bottomnav{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="in">
+  <div class="brand"><span class="dot"></span> Tripx</div>
+  <div class="search">🔍 어떤 경험을 찾으세요? — 사파리, 미식, 한적한…</div>
+  <div class="navlinks"><a class="active" href="#">홈</a><a href="#">탐색</a></div>
+  <button class="create-top" onclick="location.href='create.html'">＋ 여행 만들기</button>
+  <span class="sp m-only"></span>
+  <button class="icon m-only">🔍</button>
+  <div class="avatar" onclick="location.href='profile.html'">S</div>
+</div></nav>
+
+<!-- hero map -->
+<header class="heromap">
+  <div class="mapview"><div class="plane" id="plane">
+    <div class="blob" style="left:520px;top:210px;width:180px;height:130px;background:#2c5d63"></div>
+    <div class="blob" style="left:600px;top:360px;width:190px;height:230px;background:#5a4a2a"></div>
+    <div class="blob" style="left:1040px;top:240px;width:320px;height:230px;background:#2c4d63"></div>
+    <div class="blob" style="left:950px;top:400px;width:170px;height:150px;background:#2f6157"></div>
+    <div class="blob" style="left:280px;top:420px;width:160px;height:230px;background:#3a3f5a"></div>
+    <div class="rlabel" style="left:540px;top:175px">유럽</div>
+    <div class="rlabel" style="left:625px;top:330px">동아프리카</div>
+    <div class="rlabel" style="left:1120px;top:210px">동아시아</div>
+    <div class="rlabel" style="left:965px;top:375px">동남아</div>
+    <div class="rlabel" style="left:300px;top:392px">남미</div>
+    <div class="pin" style="left:565px;top:255px" data-go="destination-italy.html"><div class="head">🏔️</div><div class="lbl">스위스</div></div>
+    <div class="pin" style="left:505px;top:300px" data-go="destination.html"><div class="head">🍷</div><div class="lbl">포르투</div></div>
+    <div class="pin" style="left:582px;top:296px" data-go="destination-italy.html"><div class="head">🍕</div><div class="lbl">이탈리아</div></div>
+    <div class="pin" style="left:650px;top:430px" data-go="destination.html"><div class="head">🦁</div><div class="lbl">탄자니아</div></div>
+    <div class="pin" style="left:770px;top:455px" data-go="destination.html"><div class="head">🏝️</div><div class="lbl">몰디브</div></div>
+    <div class="pin" style="left:330px;top:480px" data-go="destination.html"><div class="head">🪞</div><div class="lbl">우유니</div></div>
+    <div class="pin" style="left:985px;top:420px" data-go="destination.html"><div class="head">🌴</div><div class="lbl">다낭</div></div>
+    <div class="pin" style="left:1130px;top:300px" data-go="destination.html"><div class="head">🍁</div><span class="cnt">2</span><div class="lbl">일본</div></div>
+  </div></div>
+  <div class="stagehit" id="stagehit"></div>
+  <div class="copy"><div class="in">
+    <div class="kick">Explore the world</div>
+    <h1>다음엔 어디로?</h1>
+    <p>다녀온 사람의 진짜 여행을 지도에서 만나보세요.</p>
+  </div></div>
+  <div class="hint">✋ 드래그해서 둘러보고, 지역을 눌러보세요</div>
+</header>
+
+<div class="filter"><div class="tags">
+  <div class="tag on">전체</div><div class="tag">사파리</div><div class="tag">휴양</div><div class="tag">미식</div>
+  <div class="tag">대자연</div><div class="tag">감성</div><div class="tag">액티비티</div><div class="tag">럭셔리</div>
+  <div class="tag">가성비</div><div class="tag">한적한</div><div class="tag">신혼여행</div><div class="tag">한달살기</div>
+</div></div>
+
+<div class="wrap">
+  <div class="feat" onclick="location.href='tanzania-v3.html'">
+    <div class="mf"><i></i><i></i><i></i><i></i></div><div class="grade"></div>
+    <div class="body">
+      <span class="pill">Editor's Pick · 신혼여행</span>
+      <h2>탄자니아 — 세렝게티 & 잔지바르</h2>
+      <div class="sub">사파리 6일 + 인도양 7일, 11박 13일을 통째로</div>
+      <div class="row"><span class="av">S</span> 성원 · 11박 13일 · 2인 ₩18M대 · 🔖 담아간 128</div>
+    </div>
+  </div>
+
+  <div class="sec-row"><h2>지금 뜨는 여행</h2><a href="#">전체 →</a></div>
+  <div class="feed">
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#e0a24f,#a64b1e)"></div><div class="g"></div><span class="toptag">미식·감성</span><span class="save">♡</span></div><div class="meta"><h3>교토, 단풍과 가이세키</h3><div class="loc">일본 · 5박6일</div><span class="band">💴 2인 ₩2M대</span><div class="foot"><span class="who"><span class="av" style="background:linear-gradient(135deg,#d98b3f,#8a3f1d)">미</span> 미나</span><span class="stat">🔖 64</span></div></div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#e9e4d6,#b9c4cf)"></div><div class="g"></div><span class="toptag">대자연·감성</span><span class="save">♡</span></div><div class="meta"><h3>우유니, 하늘이 땅에</h3><div class="loc">볼리비아 · 9박11일</div><span class="band">💴 1인 ₩5M대</span><div class="foot"><span class="who"><span class="av" style="background:linear-gradient(135deg,#7b89c4,#3a3f6a)">준</span> 준</span><span class="stat">🔖 91</span></div></div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#3fb0c9,#114558)"></div><div class="g"></div><span class="toptag">휴양·가성비</span><span class="save">♡</span></div><div class="meta"><h3>다낭, 풀빌라 가성비</h3><div class="loc">베트남 · 4박5일</div><span class="band">💴 2인 ₩1M대</span><div class="foot"><span class="who"><span class="av" style="background:linear-gradient(135deg,#3fb0c9,#15637a)">해</span> 해리</span><span class="stat">🔖 142</span></div></div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#7fae6b,#2f5e3a)"></div><div class="g"></div><span class="toptag">액티비티</span><span class="save">♡</span></div><div class="meta"><h3>스위스 알프스 하이킹</h3><div class="loc">스위스 · 7박9일</div><span class="band">💴 1인 ₩6M대</span><div class="foot"><span class="who"><span class="av" style="background:linear-gradient(135deg,#7fae6b,#2f5e3a)">소</span> 소라</span><span class="stat">🔖 53</span></div></div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#c98a4a,#7a3f1e)"></div><div class="g"></div><span class="toptag">미식·도시</span><span class="save">♡</span></div><div class="meta"><h3>포르투, 골목과 와인</h3><div class="loc">포르투갈 · 6박8일</div><span class="band">💴 1인 ₩3M대</span><div class="foot"><span class="who"><span class="av" style="background:linear-gradient(135deg,#c98a4a,#7a3f1e)">도</span> 도윤</span><span class="stat">🔖 77</span></div></div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#6fb6c0,#2a6f5e)"></div><div class="g"></div><span class="toptag">감성·한달</span><span class="save">♡</span></div><div class="meta"><h3>제주 한달살기</h3><div class="loc">대한민국 · 30일</div><span class="band">💴 1인 ₩3M대</span><div class="foot"><span class="who"><span class="av" style="background:linear-gradient(135deg,#6fb6c0,#2a6f5e)">윤</span> 윤</span><span class="stat">🔖 210</span></div></div></div>
+  </div>
+</div>
+
+<footer>Tripx · 홈 · 반응형(모바일 우선) — 핀 → 지역 페이지</footer>
+
+<!-- bottom nav (mobile) -->
+<nav class="bottomnav">
+  <div class="bn on"><span class="i">🏠</span>홈</div>
+  <div class="bn"><span class="i">🧭</span>탐색</div>
+  <div class="bn center" onclick="location.href='create.html'"><span class="i">＋</span>만들기</div>
+  <div class="bn"><span class="i">🔖</span>저장</div>
+  <div class="bn" onclick="location.href='profile.html'"><span class="i">👤</span>프로필</div>
+</nav>
+
+<script>
+  const hit=document.getElementById('stagehit'), plane=document.getElementById('plane');
+  let ox=0, oy=0, drag=false, sx=0, sy=0, moved=false;
+  function apply(){plane.style.transform=`translate(calc(-50% + ${ox}px), calc(-50% + ${oy}px))`}
+  apply();
+  hit.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;hit.setPointerCapture(e.pointerId)});
+  hit.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;ox=Math.max(-360,Math.min(360,ox+dx));oy=Math.max(-150,Math.min(150,oy+dy));sx=e.clientX;sy=e.clientY;apply()});
+  hit.addEventListener('pointerup',()=>drag=false);hit.addEventListener('pointerleave',()=>drag=false);
+  hit.addEventListener('click',e=>{if(moved)return;hit.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);hit.style.pointerEvents='';const pin=el&&el.closest('.pin');if(pin&&pin.dataset.go)location.href=pin.dataset.go});
+</script>
+</body>
+</html>

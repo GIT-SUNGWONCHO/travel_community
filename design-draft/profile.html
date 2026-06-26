@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>마이 — 성원 · Tripx</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#0E0E10;--ink-2:#2B2B2E;--muted:#8C887F;--faint:#B7B3AB;
+  --paper:#FFFFFF;--cream:#F4F2ED;--cream-2:#ECE9E2;--line:#E6E3DC;--line-2:#F0EDE6;--coral:#ff5a4d;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+  --r-s:8px;--r-m:12px;--r-l:14px;--r-pill:999px;--sh-1:0 1px 2px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;padding-bottom:64px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.nav .in{display:flex;align-items:center;gap:12px;height:56px;max-width:900px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand .dot{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#caa24f,#3fb0c9)}
+.sp{flex:1}
+.icon{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+/* profile header */
+.phead{padding:24px 16px 6px;max-width:900px;margin:0 auto}
+.phead .top{display:flex;align-items:center;gap:16px}
+.avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#3fb0c9,#caa24f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:30px;flex:0 0 auto}
+.who h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.who .at{font-size:13px;color:var(--muted);margin-top:2px;font-weight:600}
+.bio{font-size:14px;color:var(--ink-2);margin-top:13px;line-height:1.55}
+.stats{display:flex;gap:22px;margin-top:14px}
+.stat b{font-size:18px;font-weight:800}.stat span{font-size:12px;color:var(--muted);margin-left:4px;font-weight:600}
+.pacts{display:flex;gap:9px;margin-top:16px}
+.pacts button{height:40px;border-radius:var(--r-pill);font-weight:800;font-size:13.5px;cursor:pointer;border:1px solid var(--line);background:#fff;padding:0 16px}
+.pacts .primary{background:var(--ink);color:#fff;border-color:var(--ink);flex:1}
+
+/* tabs */
+.ptabs{position:sticky;top:56px;z-index:40;display:flex;gap:6px;padding:12px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2);max-width:900px;margin:14px auto 0}
+.ptab{padding:9px 15px;border-radius:var(--r-pill);font-weight:700;font-size:13.5px;color:var(--ink-2);background:var(--cream);cursor:pointer}
+.ptab.on{background:var(--ink);color:#fff}
+.panel{display:none}.panel.on{display:block}
+
+.body{padding:16px}
+
+/* 내 여행 list */
+.trip{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:11px;margin-bottom:12px;cursor:pointer;align-items:center}
+.trip .th{width:90px;height:74px;border-radius:10px;flex:0 0 auto;background-size:cover;position:relative;overflow:hidden}
+.trip .th .mf{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.trip .info{flex:1;min-width:0}
+.trip .tt{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.trip .loc{font-size:12.5px;color:var(--muted);margin-top:3px}
+.trip .ft{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
+.st{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:var(--r-pill);margin-bottom:6px}
+.st.done{color:#1c7e57;background:#e7f5ee}
+.st.plan{color:#8a5a18;background:#F6ECDB}
+.st.trip{color:#1e40af;background:#e6edfd}
+.new-trip{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:var(--r-l);padding:15px;font-weight:800;font-size:14px;cursor:pointer;margin-top:2px}
+
+/* 저장 grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{cursor:pointer}
+.card .cov{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3}
+.card .cov .img{position:absolute;inset:0}
+.card .cov .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,.16),transparent 40%,rgba(8,10,16,.28))}
+.card .cov .tag{position:absolute;top:9px;left:9px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.34);padding:4px 9px;border-radius:var(--r-pill)}
+.card h3{font-size:14.5px;font-weight:800;margin-top:9px}
+.card .loc{font-size:12px;color:var(--muted);margin-top:3px}
+.card .ft{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:7px}
+.empty{text-align:center;color:var(--faint);padding:50px 20px;font-size:14px;line-height:1.7}
+
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:70;height:62px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line-2);display:flex}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.bn .i{font-size:19px}.bn.on{color:var(--ink)}
+.bn.center .i{width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;margin-top:-18px;box-shadow:0 6px 16px rgba(255,90,77,.4)}
+.bn.center{color:var(--coral);font-weight:800}
+
+@media(min-width:820px){
+  body{padding-bottom:0}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .bottomnav{display:none}
+  .ptabs{top:56px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="in">
+  <div class="brand"><span class="dot"></span> Tripx</div>
+  <span class="sp"></span>
+  <button class="icon">⚙️</button>
+</div></nav>
+
+<header class="phead">
+  <div class="top">
+    <div class="avatar">S</div>
+    <div class="who"><h1>성원 ✶</h1><div class="at">@sungwon</div></div>
+  </div>
+  <div class="bio">신혼여행으로 탄자니아 다녀왔어요. 사파리와 인도양, 둘 다 인생. 다음은 이탈리아 🇮🇹</div>
+  <div class="stats">
+    <div class="stat"><b>2</b><span>여행</span></div>
+    <div class="stat"><b>48</b><span>팔로워</span></div>
+    <div class="stat"><b>128</b><span>내 여행 담아감</span></div>
+  </div>
+  <div class="pacts"><button class="primary">프로필 편집</button><button>공유</button></div>
+</header>
+
+<div class="ptabs">
+  <div class="ptab on" data-t="mine">내 여행</div>
+  <div class="ptab" data-t="saved">저장</div>
+  <div class="ptab" data-t="cloned">담아간 것</div>
+</div>
+
+<div class="body">
+
+  <!-- 내 여행 -->
+  <section class="panel on" data-p="mine">
+    <div class="trip" onclick="location.href='tanzania-v3.html'">
+      <div class="th"><div class="mf"><div style="background:linear-gradient(140deg,#caa24f,#7d5417)"></div><div style="background:linear-gradient(140deg,#d98b3f,#8a3f1d)"></div><div style="background:linear-gradient(140deg,#3fb0c9,#15506a)"></div><div style="background:linear-gradient(140deg,#9c7b3a,#3a2a12)"></div></div></div>
+      <div class="info"><span class="st done">● 다녀옴 · 공개</span><div class="tt">탄자니아 — 세렝게티 & 잔지바르</div><div class="loc">11박 13일 · 2026.06</div><div class="ft">🔖 담아간 128 · ♡ 540 · 👁 3.2k</div></div>
+    </div>
+    <div class="trip" onclick="location.href='create.html'">
+      <div class="th" style="background:linear-gradient(140deg,#c9a24a,#7a5a1c)"></div>
+      <div class="info"><span class="st plan">● 계획중</span><div class="tt">이탈리아</div><div class="loc">2027.04 예정 · 로마/피렌체/베네치아</div><div class="ft">비공개 · 나만 보기</div></div>
+    </div>
+    <button class="new-trip" onclick="location.href='create.html'">＋ 새 여행 만들기</button>
+  </section>
+
+  <!-- 저장 -->
+  <section class="panel" data-p="saved">
+    <div class="grid">
+      <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#e0a24f,#a64b1e)"></div><div class="g"></div><span class="tag">미식·감성</span></div><h3>교토, 단풍과 가이세키</h3><div class="loc">일본 · 5박6일</div><div class="ft">미나 · 🔖 64</div></div>
+      <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#e9e4d6,#b9c4cf)"></div><div class="g"></div><span class="tag">대자연</span></div><h3>우유니, 하늘이 땅에</h3><div class="loc">볼리비아 · 9박11일</div><div class="ft">준 · 🔖 91</div></div>
+      <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#3fb0c9,#114558)"></div><div class="g"></div><span class="tag">휴양</span></div><h3>다낭 풀빌라 가성비</h3><div class="loc">베트남 · 4박5일</div><div class="ft">해리 · 🔖 142</div></div>
+    </div>
+  </section>
+
+  <!-- 담아간 것 -->
+  <section class="panel" data-p="cloned">
+    <div class="trip" onclick="location.href='create.html'">
+      <div class="th" style="background:linear-gradient(140deg,#c98a4a,#7a3f1e)"></div>
+      <div class="info"><span class="st plan">● 계획중</span><div class="tt">포르투, 골목과 와인</div><div class="loc">도윤의 여행에서 담아옴 · 내 날짜로 편집 중</div><div class="ft">비공개 · 나만 보기</div></div>
+    </div>
+    <p class="empty">남의 여행을 담아오면 여기에서 내 계획으로 바꿔가며 준비해요.</p>
+  </section>
+
+</div>
+
+<nav class="bottomnav">
+  <div class="bn" onclick="location.href='home.html'"><span class="i">🏠</span>홈</div>
+  <div class="bn"><span class="i">🧭</span>탐색</div>
+  <div class="bn center" onclick="location.href='create.html'"><span class="i">＋</span>만들기</div>
+  <div class="bn"><span class="i">🔖</span>저장</div>
+  <div class="bn on"><span class="i">👤</span>프로필</div>
+</nav>
+
+<script>
+  document.querySelectorAll('.ptab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t));
+  }));
+</script>
+</body>
+</html>

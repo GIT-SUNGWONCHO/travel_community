@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>탄자니아 — 지역(목적지) 페이지 초안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#0E0E10; --ink-2:#2B2B2E; --muted:#8C887F; --faint:#B7B3AB;
+  --paper:#FFFFFF; --cream:#F4F2ED; --cream-2:#ECE9E2; --line:#E6E3DC; --line-2:#F0EDE6;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+  --r-m:10px; --r-l:14px; --r-pill:999px; --sh-1:0 1px 2px rgba(0,0,0,.06); --sh-2:0 12px 32px rgba(0,0,0,.12);
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.nav .wrap{display:flex;align-items:center;height:60px;gap:14px}
+.back{font-weight:700;font-size:14px;color:var(--ink-2)}
+.brand{font-weight:800;margin-left:6px}
+.nav .sp{flex:1}
+.create{height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--ink);color:#fff;border:none;font-weight:800;font-size:13.5px;cursor:pointer}
+
+/* hero */
+.dhero{position:relative;height:420px;color:#fff;overflow:hidden;background:#0b0c10}
+.dhero .mf{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.dhero .mf i:nth-child(1){background:linear-gradient(150deg,#caa24f,#6f4a16)}
+.dhero .mf i:nth-child(2){background:linear-gradient(150deg,#d98b3f,#8a3f1d)}
+.dhero .mf i:nth-child(3){background:linear-gradient(150deg,#3fb0c9,#15506a)}
+.dhero .mf i:nth-child(4){background:linear-gradient(150deg,#9c7b3a,#3a2a12)}
+.dhero .grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,.35),rgba(8,10,16,.1) 40%,rgba(8,10,16,.78))}
+.dhero .body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end}
+.dhero .body .wrap{padding-bottom:30px}
+.dhero .loc{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.dhero h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.dhero .sub{font-size:16px;color:rgba(255,255,255,.88);margin-top:8px;max-width:560px}
+.dhero .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dhero .chips span{font-size:12.5px;font-weight:600;padding:6px 13px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-pill);backdrop-filter:blur(4px)}
+
+/* 기본정보 */
+.sec{padding:54px 0;border-top:1px solid var(--line-2)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.sec-head h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.ai-note{margin-left:auto;font-size:12px;color:var(--muted);background:var(--cream);border:1px solid var(--line);padding:6px 12px;border-radius:var(--r-pill);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.fact{border:1px solid var(--line);border-radius:var(--r-l);padding:16px}
+.fact .k{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.fact .v{font-size:18px;font-weight:800;margin-top:7px;letter-spacing:-.01em}
+.fact .v small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.fact .live{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:#1c7e57;background:#e7f5ee;padding:3px 8px;border-radius:var(--r-pill)}
+.overview{margin-top:22px;font-size:15.5px;line-height:1.7;color:var(--ink-2);max-width:720px}
+
+/* 커뮤니티 콘텐츠 */
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{cursor:pointer}
+.card .cov{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3}
+.card .cov .img{position:absolute;inset:0}
+.card .cov .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,16,.12),transparent 40%,rgba(8,10,16,.3))}
+.card .cov .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;color:#fff;background:rgba(0,0,0,.32);padding:5px 10px;border-radius:var(--r-pill)}
+.card h3{font-size:15.5px;font-weight:800;margin-top:11px}
+.card .me{font-size:12.5px;color:var(--muted);margin-top:4px}
+.card .foot{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
+
+/* 꿀팁 보강 */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.tip{border:1px solid var(--line);border-radius:var(--r-l);padding:17px}
+.tip .cat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tip h4{font-size:15px;font-weight:800;margin-top:6px}
+.tip p{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.5}
+.tip .by{font-size:11.5px;color:var(--muted);margin-top:9px}
+
+.cta{padding:70px 0;text-align:center;background:var(--ink);color:#fff;margin-top:10px}
+.cta h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.cta p{color:rgba(255,255,255,.7);margin-top:10px}
+.cta button{height:50px;padding:0 24px;border-radius:var(--r-pill);background:#fff;color:var(--ink);border:none;font-weight:800;font-size:15px;cursor:pointer;margin-top:22px}
+footer{padding:30px 0;text-align:center;color:var(--faint);font-size:12.5px}
+@media(max-width:680px){
+  .wrap{padding:0 18px}.sec{padding:38px 0}.nav .wrap{gap:10px}
+  .create{font-size:12px;padding:0 13px;height:38px}
+  .dhero{height:330px}.facts{grid-template-columns:repeat(2,1fr)}
+  .sec-head{flex-wrap:wrap}.ai-note{margin-left:0;order:3;width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="back" href="home.html">← 지도</a>
+  <span class="brand">Tripx</span>
+  <span class="sp"></span>
+  <button class="create" onclick="location.href='create.html'">＋ 이 지역으로 내 여행 시작</button>
+</div></nav>
+
+<!-- hero -->
+<header class="dhero">
+  <div class="mf"><i></i><i></i><i></i><i></i></div><div class="grade"></div>
+  <div class="body"><div class="wrap">
+    <div class="loc">East Africa</div>
+    <h1>탄자니아</h1>
+    <div class="sub">세렝게티의 야생과 잔지바르의 인도양. 사파리와 휴양을 한 번에 누리는 동아프리카의 관문.</div>
+    <div class="chips"><span>사파리</span><span>휴양</span><span>대자연</span><span>신혼여행</span></div>
+  </div></div>
+</header>
+
+<!-- 기본 여행정보 -->
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Basics</span><h2>기본 여행정보</h2><span class="ai-note">AI가 주기적으로 갱신 · 환율/날씨는 실시간</span></div>
+  <div class="facts">
+    <div class="fact"><div class="k">베스트 시즌</div><div class="v">6–10월 <small>건기</small></div></div>
+    <div class="fact"><div class="k">지금 날씨 · 아루샤</div><div class="v">23°C <small>맑음</small></div><span class="live">● 실시간 API</span></div>
+    <div class="fact"><div class="k">환율</div><div class="v">1,000원<small> ≈ 1,900 TZS</small></div><span class="live">● 실시간 API</span></div>
+    <div class="fact"><div class="k">언어</div><div class="v">스와힐리·영어</div></div>
+    <div class="fact"><div class="k">비자</div><div class="v">e-Visa <small>$50</small></div></div>
+    <div class="fact"><div class="k">비행시간</div><div class="v">약 20h<small> · 1회 경유</small></div></div>
+    <div class="fact"><div class="k">통화</div><div class="v">탄자니아 실링</div></div>
+    <div class="fact"><div class="k">시차</div><div class="v">-6시간</div></div>
+  </div>
+  <p class="overview">탄자니아는 북부 사파리권(세렝게티·응고롱고로·타랑기레)과 인도양의 잔지바르 섬으로 나뉜다. 보통 사파리로 5–6일을 채우고 섬에서 휴양으로 마무리하는 동선이 인기다. 건기인 6–10월에 야생동물 관찰이 가장 좋고, 잔지바르는 연중 따뜻하다. 황열병 예방접종 증명이 입국에 필요하다.</p>
+</div></section>
+
+<!-- 이 지역의 여행 (커뮤니티 콘텐츠) -->
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">From travelers</span><h2>이 지역의 여행 12</h2><a class="ai-note" href="#" style="text-decoration:none">최신순 ▾</a></div>
+  <div class="feed">
+    <div class="card" onclick="location.href='tanzania-v3.html'"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#caa24f,#7d5417)"></div><div class="g"></div><span class="tag">사파리 · 휴양</span></div><h3>세렝게티 & 잔지바르</h3><div class="me">성원 · 11박 13일</div><div class="foot">🔖 128 · ♡ 540</div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#d98b3f,#8a3f1d)"></div><div class="g"></div><span class="tag">사파리 집중</span></div><h3>세렝게티 5박 빅5</h3><div class="me">re_na · 5박 6일</div><div class="foot">🔖 73 · ♡ 281</div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#3fb0c9,#114558)"></div><div class="g"></div><span class="tag">휴양</span></div><h3>잔지바르 능귀 리조트</h3><div class="me">hyo · 6박 8일</div><div class="foot">🔖 64 · ♡ 195</div></div>
+    <div class="card"><div class="cov"><div class="img" style="background:linear-gradient(150deg,#9c7b3a,#3a2a12)"></div><div class="g"></div><span class="tag">배낭 · 가성비</span></div><h3>탄자니아 캠핑 사파리</h3><div class="me">minu · 8박 10일</div><div class="foot">🔖 41 · ♡ 132</div></div>
+  </div>
+</div></section>
+
+<!-- 꿀팁 보강 -->
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Tips</span><h2>다녀온 사람들이 남긴 꿀팁</h2></div>
+  <div class="tips">
+    <div class="tip"><div class="cat">Transport</div><h4>스톤타운 택시는 왓츠앱으로</h4><p>믿을 기사 한 명 잡아두면 여행 내내 편해요. 픽업 미리 흥정 가능.</p><div class="by">성원 외 4명이 추천</div></div>
+    <div class="tip"><div class="cat">Money</div><h4>USD 현금 넉넉히, 소액권으로</h4><p>팁과 입장료가 달러라 $1·$5·$10을 챙기면 거스름 걱정이 없어요.</p><div class="by">re_na 외 7명이 추천</div></div>
+    <div class="tip"><div class="cat">Prep</div><h4>황열병 접종증명 필수</h4><p>입국 때 확인합니다. 출국 최소 10일 전 접종하고 증명서를 챙기세요.</p><div class="by">hyo 외 11명이 추천</div></div>
+  </div>
+</div></section>
+
+<section class="cta">
+  <h3>탄자니아, 다녀온 사람의 여행으로 시작하세요</h3>
+  <p>마음에 드는 여행을 담아가 내 날짜·예산으로 준비를 시작할 수 있어요.</p>
+  <button onclick="location.href='tanzania-v3.html'">＋ 추천 여행 담아가기</button>
+</section>
+
+<footer>Tripx · 지역(목적지) 페이지 초안 — 기본정보(AI 주기 갱신 + 실시간 API) + 커뮤니티 콘텐츠</footer>
+</body>
+</html>

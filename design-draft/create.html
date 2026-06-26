@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>만들기 — 탄자니아 · Tripx (모바일)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#0E0E10;--ink-2:#2B2B2E;--muted:#8C887F;--faint:#B7B3AB;
+  --paper:#FFFFFF;--cream:#F4F2ED;--cream-2:#ECE9E2;--line:#E6E3DC;--line-2:#F2EFE9;--coral:#ff5a4d;
+  --c-flight:#2563eb;--c-see:#0e9aa0;--c-food:#e26d3f;--c-move:#6b7280;--c-stay:#8b5cf6;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+  --r-s:8px;--r-m:12px;--r-l:16px;--r-pill:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#15161a;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+.muted{color:var(--muted)}
+.phone{width:100%;max-width:440px;min-height:100vh;background:var(--paper);position:relative;overflow:hidden}
+@media(min-width:480px){body{padding:24px 0}.phone{min-height:auto;height:calc(100vh - 48px);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow-y:auto}}
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2);padding:12px 16px}
+.bar .r{display:flex;align-items:center;gap:10px}
+.bar .back{font-size:18px;font-weight:700}
+.bar .name{font-size:17px;font-weight:800;letter-spacing:-.02em;outline:none}
+.bar .sp{flex:1}.bar .prev{font-size:12.5px;font-weight:800;color:var(--muted)}
+.modes{display:flex;gap:6px;margin-top:11px;background:var(--cream);padding:4px;border-radius:var(--r-pill)}
+.mode{flex:1;text-align:center;padding:8px 0;border-radius:var(--r-pill);font-weight:800;font-size:13px;color:var(--muted);cursor:pointer}
+.mode.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line-2)}
+.tabs::-webkit-scrollbar{display:none}
+.stab{flex:0 0 auto;padding:8px 14px;border-radius:var(--r-pill);font-weight:700;font-size:13px;color:var(--ink-2);background:var(--cream);cursor:pointer}
+.stab.on{background:var(--ink);color:#fff}
+.body{padding:16px 16px 90px}
+.panel{display:none}.panel.on{display:block}
+.h{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.55}
+.add{margin-top:12px;width:100%;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:var(--r-s);padding:12px;font-weight:700;font-size:13.5px;cursor:pointer}
+.wish{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:13px;margin-top:11px;display:flex;gap:11px;align-items:flex-start}
+.wish .ic{width:40px;height:40px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--cream)}
+.wish .t{font-weight:800;font-size:14.5px}
+.wish .m{font-size:12px;color:var(--muted);margin-top:3px}
+.wish .src{display:inline-block;font-size:11px;font-weight:700;color:var(--coral);margin-top:6px;background:#fff0ee;padding:3px 8px;border-radius:var(--r-pill)}
+.wish .put{margin-left:auto;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:800;font-size:12px;padding:8px 11px;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.daypills{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.daypills::-webkit-scrollbar{display:none}
+.dpill{flex:0 0 auto;text-align:center;padding:8px 13px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;min-width:58px}
+.dpill b{font-size:13px;font-weight:800}.dpill span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:600}
+.dpill.on{background:var(--ink);border-color:var(--ink)}.dpill.on b,.dpill.on span{color:#fff}
+.cal{position:relative;margin-top:14px;border:1px solid var(--line-2);border-radius:var(--r-m);padding:6px 6px 6px 0}
+.track{position:relative}
+.hr{position:absolute;left:46px;right:6px;border-top:1px solid var(--line-2)}
+.hr em{position:absolute;left:-44px;top:-8px;font-size:10px;color:var(--faint);font-weight:700;font-style:normal;width:40px;text-align:right}
+.ev{position:absolute;left:52px;right:8px;border-radius:9px;padding:6px 9px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14);overflow:hidden}
+.ev .et{font-size:10px;font-weight:800;opacity:.9}
+.ev .en{font-size:12.5px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flt{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:14px;margin-top:11px}
+.flt .top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--c-flight)}
+.flt .route{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.flt .ap{text-align:center}.flt .ap b{font-size:21px;font-weight:800}.flt .ap span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.flt .line{flex:1;height:1px;background:var(--line);margin:0 12px;position:relative}
+.flt .line::after{content:"✈";position:absolute;right:-2px;top:-9px;font-size:13px;color:var(--c-flight)}
+.flt .meta{font-size:12px;color:var(--muted);margin-top:10px}
+.flt .auto{margin-top:10px;font-size:11.5px;font-weight:700;color:var(--c-flight);background:#eef3fe;padding:6px 10px;border-radius:var(--r-pill);display:inline-block}
+.rate{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 12px;font-size:12.5px;font-weight:700;margin-top:4px}
+.bcat{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:13px;margin-top:11px}
+.bcat .ch{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+.bcat .ch .s{color:var(--muted)}
+.bi{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line-2)}
+.bi .k{color:var(--ink-2);font-weight:600}.bi .v{font-weight:700}.bi .v small{color:var(--muted);font-weight:600}
+.btot{display:flex;justify-content:space-between;align-items:center;margin-top:13px;background:var(--ink);color:#fff;border-radius:var(--r-m);padding:15px 16px}
+.btot .v{font-size:21px;font-weight:800}
+.pgroup{margin-top:14px}
+.pgroup .gt{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.chk{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:11px 12px;margin-bottom:7px}
+.chk input{width:20px;height:20px;accent-color:var(--coral);flex:0 0 auto}
+.chk span{font-size:14px;font-weight:600}
+.chk.done span{color:var(--faint);text-decoration:line-through}
+.doc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:13px;margin-top:10px}
+.doc .ic{width:40px;height:40px;border-radius:10px;background:#eef3fe;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto}
+.doc .t{font-weight:800;font-size:14px}
+.doc .off{font-size:11px;font-weight:700;color:#1c7e57;background:#e7f5ee;padding:3px 8px;border-radius:var(--r-pill);margin-top:4px;display:inline-block}
+.doc .open{margin-left:auto;font-weight:800;font-size:12.5px;color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:var(--r-pill);cursor:pointer}
+.banner{background:#eef3fe;border:1px solid #cfe0fb;border-radius:var(--r-m);padding:12px 14px;font-size:12.5px;color:#1e3a8a;font-weight:600;margin-top:4px}
+.today-hd{background:linear-gradient(135deg,#caa24f,#6f4a16);color:#fff;border-radius:var(--r-l);padding:18px;margin-bottom:14px}
+.today-hd .d{font-size:12px;color:rgba(255,255,255,.8);font-weight:700}
+.today-hd h2{font-size:24px;font-weight:800;margin-top:4px}
+.today-hd .nx{margin-top:12px;background:rgba(255,255,255,.16);border-radius:var(--r-m);padding:11px 13px;font-size:13px}
+.today-hd .nx b{color:#fff}
+.qd{display:flex;gap:10px;margin-top:6px}
+.qd .b{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:12px;text-align:center;font-weight:800;font-size:13px;cursor:pointer}
+.qd .b small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:3px}
+.done-hero{text-align:center;padding:26px 16px}
+.done-hero .e{font-size:34px}
+.done-hero h2{font-size:23px;font-weight:800;margin-top:8px}
+.done-hero p{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.6}
+.mk{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.mk .row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:14px}
+.mk .ic{width:42px;height:42px;border-radius:11px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:20px}
+.mk .t{font-weight:800;font-size:14.5px}.mk .m{font-size:12px;color:var(--muted);margin-top:2px}
+.mk .go{margin-left:auto;color:var(--faint);font-size:18px}
+.publish{margin-top:16px;width:100%;height:52px;border:none;border-radius:var(--r-pill);background:var(--coral);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="bar">
+    <div class="r"><span class="back" onclick="location.href='profile.html'">←</span><span class="name" contenteditable="true">탄자니아</span><span class="sp"></span><span class="prev" onclick="location.href='tanzania-v3.html'">미리보기</span></div>
+    <div class="modes">
+      <div class="mode on" data-m="plan">계획중</div>
+      <div class="mode" data-m="trip">여행중</div>
+      <div class="mode" data-m="done">완료</div>
+    </div>
+  </div>
+
+  <!-- 계획중 -->
+  <div id="view-plan">
+    <div class="tabs">
+      <div class="stab on" data-t="wish">위시</div>
+      <div class="stab" data-t="cal">일정</div>
+      <div class="stab" data-t="flight">항공</div>
+      <div class="stab" data-t="budget">예산</div>
+      <div class="stab" data-t="pack">준비물</div>
+      <div class="stab" data-t="docs">문서</div>
+    </div>
+    <div class="body">
+
+      <section class="panel on" data-p="wish">
+        <div class="h">하고 싶은 일</div>
+        <div class="sub">담아온 경험과 직접 적은 걸 모아요. 마음 정한 건 일정에 얹으면 캘린더로 들어가요.</div>
+        <div class="wish"><div class="ic">🦁</div><div><div class="t">세렝게티 빅5 게임드라이브</div><div class="m">세렝게티 · 종일</div><span class="src">직접 추가</span></div><button class="put">일정에</button></div>
+        <div class="wish"><div class="ic">🌋</div><div><div class="t">응고롱고로 분화구</div><div class="m">분화구 · 반나절</div><span class="src">직접 추가</span></div><button class="put">일정에</button></div>
+        <div class="wish"><div class="ic">🌶️</div><div><div class="t">스톤타운 향신료 투어</div><div class="m">잔지바르 · 반나절</div><span class="src">직접 추가</span></div><button class="put">일정에</button></div>
+        <div class="wish"><div class="ic">🐬</div><div><div class="t">능귀 돌고래 투어</div><div class="m">능귀 · 오전</div><span class="src">직접 추가</span></div><button class="put">일정에</button></div>
+        <div class="wish"><div class="ic">🍤</div><div><div class="t">The Rock 레스토랑</div><div class="m">파제 · 저녁 · 예약</div><span class="src">직접 추가</span></div><button class="put">일정에</button></div>
+        <div class="wish"><div class="ic">🪂</div><div><div class="t">스카이다이빙</div><div class="m">능귀 · 오전</div><span class="src">직접 추가</span></div><button class="put">일정에</button></div>
+        <button class="add">＋ 하고 싶은 일 추가</button>
+      </section>
+
+      <section class="panel" data-p="cal">
+        <div class="daypills" id="daypills"></div>
+        <div class="cal"><div class="track" id="track" style="height:782px"></div></div>
+      </section>
+
+      <section class="panel" data-p="flight">
+        <div class="h">항공</div>
+        <div class="sub">넣으면 출발·도착이 일정 캘린더에 자동으로 박혀요.</div>
+        <div class="flt"><div class="top">✈ 가는 편 · ET673 (경유)</div>
+          <div class="route"><div class="ap"><b>ICN</b><span>06.07 01:35</span></div><div class="line"></div><div class="ap"><b>JRO</b><span>06.08 11:05</span></div></div>
+          <div class="meta">에티오피아항공 · 아디스아바바 경유 · 총 20시간</div><span class="auto">↳ DAY 2 도착에 자동 표시</span>
+        </div>
+        <div class="flt"><div class="top">✈ 오는 편 · ET815 (경유)</div>
+          <div class="route"><div class="ap"><b>ZNZ</b><span>06.19 19:30</span></div><div class="line"></div><div class="ap"><b>ICN</b><span>06.20 17:10</span></div></div>
+          <div class="meta">에티오피아항공 · 아디스아바바 경유</div><span class="auto">↳ 마지막날 공항 이동에 자동 표시</span>
+        </div>
+        <div class="flt"><div class="top">✈ 국내선 · 아루샤 → 잔지바르</div>
+          <div class="route"><div class="ap"><b>ARK</b><span>06.13 09:40</span></div><div class="line"></div><div class="ap"><b>ZNZ</b><span>06.13 11:00</span></div></div>
+          <div class="meta">경비행기 · 1시간 20분</div><span class="auto">↳ DAY 7 섬 이동에 자동 표시</span>
+        </div>
+        <button class="add">＋ 항공편 추가</button>
+      </section>
+
+      <section class="panel" data-p="budget">
+        <div class="h">예산</div>
+        <div class="rate">💱 1 $ = 1,380원 · 실시간</div>
+        <div class="bcat"><div class="ch"><span>항공</span><span class="s">₩4,832,600</span></div>
+          <div class="bi"><span class="k">국제선 (ICN↔JRO, 경유)</span><span class="v">₩4,430,000</span></div>
+          <div class="bi"><span class="k">국내선 (아루샤↔잔지바르)</span><span class="v">₩402,600</span></div></div>
+        <div class="bcat"><div class="ch"><span>사파리</span><span class="s">₩8,700,000</span></div>
+          <div class="bi"><span class="k">세렝게티 6일 빅5 (Meru Slopes)</span><span class="v">$5,940 <small>≈ ₩8,197,200</small></span></div>
+          <div class="bi"><span class="k">가이드·드라이버 팁</span><span class="v">$360 <small>≈ ₩496,800</small></span></div></div>
+        <div class="bcat"><div class="ch"><span>잔지바르</span><span class="s">₩4,800,000</span></div>
+          <div class="bi"><span class="k">숙소 (스톤타운 2박 + 능귀 4박)</span><span class="v">₩2,500,000</span></div>
+          <div class="bi"><span class="k">스카이다이빙</span><span class="v">₩1,200,000</span></div>
+          <div class="bi"><span class="k">투어 (돌고래·향신료)</span><span class="v">₩800,000</span></div>
+          <div class="bi"><span class="k">식비</span><span class="v">₩300,000</span></div></div>
+        <div class="bcat"><div class="ch"><span>기타</span><span class="s">₩150,000</span></div>
+          <div class="bi"><span class="k">비자 (e-Visa $50 × 2)</span><span class="v">$100 <small>≈ ₩138,000</small></span></div></div>
+        <button class="add">＋ 대분류 추가</button>
+        <div class="btot"><span>예상 합계 · 2명</span><span class="v">약 ₩18.5M</span></div>
+      </section>
+
+      <section class="panel" data-p="pack">
+        <div class="h">준비물</div>
+        <div class="pgroup"><div class="gt">✅ 해야 할 일</div>
+          <label class="chk"><input type="checkbox" checked><span>e-Visa 신청 ($50/인)</span></label>
+          <label class="chk"><input type="checkbox"><span>황열병 예방접종 + 증명서</span></label>
+          <label class="chk"><input type="checkbox"><span>사파리(Meru Slopes) 잔금 송금</span></label>
+          <label class="chk"><input type="checkbox"><span>USD 환전 (소액권 넉넉히)</span></label>
+          <button class="add">＋ 할 일 추가</button>
+        </div>
+        <div class="pgroup"><div class="gt">🧳 챙길 짐</div>
+          <label class="chk"><input type="checkbox" checked><span>여권 / 항공권</span></label>
+          <label class="chk"><input type="checkbox"><span>말라리아 예방약</span></label>
+          <label class="chk"><input type="checkbox"><span>쌍안경 (사파리 필수)</span></label>
+          <label class="chk"><input type="checkbox"><span>선크림 · 모자 · 선글라스</span></label>
+          <label class="chk"><input type="checkbox"><span>카메라 · 보조배터리</span></label>
+          <button class="add">＋ 짐 추가</button>
+        </div>
+      </section>
+
+      <section class="panel" data-p="docs">
+        <div class="h">문서함</div>
+        <div class="banner">📶 인터넷이 없어도 열려요. 사파리 한가운데서도 바로 확인.</div>
+        <div class="doc"><div class="ic">🎫</div><div><div class="t">E-티켓 (왕복 + 국내선)</div><span class="off">● 오프라인 저장됨</span></div><span class="open">열기</span></div>
+        <div class="doc"><div class="ic">🛂</div><div><div class="t">e-Visa ×2</div><span class="off">● 오프라인 저장됨</span></div><span class="open">열기</span></div>
+        <div class="doc"><div class="ic">🦁</div><div><div class="t">사파리 바우처 (Meru Slopes)</div><span class="off">● 오프라인 저장됨</span></div><span class="open">열기</span></div>
+        <div class="doc"><div class="ic">💉</div><div><div class="t">황열병 접종증명서</div><span class="off">● 오프라인 저장됨</span></div><span class="open">열기</span></div>
+        <button class="add">＋ 파일 추가 (PDF·이미지)</button>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 여행중 -->
+  <div id="view-trip" class="hidden"><div class="body">
+    <div class="today-hd"><div class="d">여행 4일차 · 6월 10일 일</div><h2>오늘, 세렝게티</h2>
+      <div class="nx">다음 일정 · <b>06:00 새벽 게임드라이브</b> · 곧 출발</div>
+    </div>
+    <div class="qd"><div class="b">🦁 바우처<small>오프라인</small></div><div class="b">🛂 여권<small>오프라인</small></div><div class="b">🗺️ 동선<small>지도</small></div></div>
+    <div style="margin-top:16px" class="h">오늘 일정</div>
+    <div class="cal" style="margin-top:10px"><div class="track" id="track-today" style="height:700px"></div></div>
+  </div></div>
+
+  <!-- 완료 -->
+  <div id="view-done" class="hidden"><div class="body">
+    <div class="done-hero"><div class="e">🎉</div><h2>여행 완료!</h2><p>이제 사진을 넣고 후기를 만들어요. 계획에서 짠 일정과 예산이 그대로 들어와 있어요.</p></div>
+    <div class="mk">
+      <div class="row"><div class="ic">🎬</div><div><div class="t">멀티프레임 트레일러 만들기</div><div class="m">사진·영상 넣으면 자동 몽타주</div></div><span class="go">›</span></div>
+      <div class="row"><div class="ic">📸</div><div><div class="t">하이라이트 추가</div><div class="m">그날의 순간들</div></div><span class="go">›</span></div>
+      <div class="row"><div class="ic">📝</div><div><div class="t">후기 · 꿀팁 쓰기</div><div class="m">택시 왓츠앱·흥정가 같은 진짜 정보</div></div><span class="go">›</span></div>
+      <div class="row"><div class="ic">🗓️</div><div><div class="t">일정 · 예산</div><div class="m">계획에서 그대로 가져옴 · 보여주기용 정리</div></div><span class="go">›</span></div>
+    </div>
+    <button class="publish" onclick="location.href='tanzania-v3.html'">공개하고 공유하기</button>
+  </div></div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.mode').forEach(m=>m.addEventListener('click',()=>{
+    document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));m.classList.add('on');
+    const v=m.dataset.m;
+    document.getElementById('view-plan').classList.toggle('hidden',v!=='plan');
+    document.getElementById('view-trip').classList.toggle('hidden',v!=='trip');
+    document.getElementById('view-done').classList.toggle('hidden',v!=='done');
+    if(v==='trip')renderTrack('track-today',days[1].ev,5,20);
+  }));
+  document.querySelectorAll('.stab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.stab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t));
+    if(t.dataset.t==='cal')renderCal();
+  }));
+
+  const COL={flight:'var(--c-flight)',see:'var(--c-see)',food:'var(--c-food)',move:'var(--c-move)',stay:'var(--c-stay)'};
+  const days=[
+    {l:'DAY 2',d:'6/8 금',ev:[{t:'11:00',n:'킬리만자로 도착',ty:'flight'},{t:'14:00',n:'첨카온천 물놀이',ty:'see'},{t:'18:00',n:'아루샤 숙소 체크인',ty:'stay'}]},
+    {l:'DAY 4',d:'6/10 일',ev:[{t:'06:00',n:'새벽 게임드라이브',ty:'see'},{t:'13:00',n:'세렝게티 이동',ty:'move'},{t:'17:30',n:'선셋 게임드라이브',ty:'see'}]},
+    {l:'DAY 6',d:'6/12 금',ev:[{t:'07:00',n:'응고롱고로 분화구',ty:'see'},{t:'16:00',n:'아루샤 복귀',ty:'move'}]},
+    {l:'DAY 8',d:'6/14 일',ev:[{t:'10:00',n:'스톤타운 향신료 투어',ty:'see'},{t:'19:00',n:'야시장 + 마사지',ty:'food'}]},
+  ];
+  let cur=0; const HPP=46;
+  function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
+  function renderTrack(id,ev,from,to){
+    const tr=document.getElementById(id);if(!tr)return;
+    tr.style.height=((to-from)*HPP+10)+'px';
+    let html='';
+    for(let h=from;h<=to;h++){html+=`<div class="hr" style="top:${(h-from)*HPP}px"><em>${String(h).padStart(2,'0')}:00</em></div>`}
+    ev.forEach(e=>{const top=(mins(e.t)/60-from)*HPP+2;html+=`<div class="ev" style="top:${top}px;height:38px;background:${COL[e.ty]}"><div class="et">${e.t}</div><div class="en">${e.n}</div></div>`});
+    tr.innerHTML=html;
+  }
+  function renderCal(){
+    const dp=document.getElementById('daypills');
+    dp.innerHTML=days.map((d,i)=>`<div class="dpill ${i===cur?'on':''}" data-i="${i}"><b>${d.l}</b><span>${d.d}</span></div>`).join('');
+    dp.querySelectorAll('.dpill').forEach(p=>p.addEventListener('click',()=>{cur=+p.dataset.i;renderCal()}));
+    renderTrack('track',days[cur].ev,5,22);
+  }
+  document.querySelectorAll('.put').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.parentElement.querySelector('.t').textContent;
+    days[cur].ev.push({t:'11:00',n:t,ty:'see'});
+    b.textContent='넣음 ✓';b.style.opacity=.5;
+    alert('"'+t+'" 을(를) '+days[cur].l+' 11:00에 넣었어요. 일정 탭에서 시간을 옮겨보세요.');
+  }));
+  document.addEventListener('change',e=>{if(e.target.type==='checkbox')e.target.closest('.chk')&&e.target.closest('.chk').classList.toggle('done',e.target.checked)});
+  renderCal();
+</script>
+</body>
+</html>
