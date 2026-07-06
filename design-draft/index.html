@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tripx — 화면 한눈에 보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root{
+  --ink:#0E0E10;--ink-2:#2B2B2E;--muted:#8C887F;--faint:#B7B3AB;
+  --paper:#FFFFFF;--cream:#F4F2ED;--line:#E6E3DC;--line-2:#F0EDE6;--coral:#ff5a4d;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+.top{padding:28px 20px 8px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand .dot{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#caa24f,#3fb0c9)}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:14px}
+.top p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5;max-width:620px}
+.flow{margin-top:12px;font-size:12.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;display:inline-block}
+.grid{max-width:1240px;margin:0 auto;padding:22px 20px 60px;display:grid;gap:26px;grid-template-columns:1fr}
+.card{background:transparent}
+.cap{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cap .n{font-weight:800;font-size:15.5px;letter-spacing:-.01em}
+.cap .f{font-size:12px;color:var(--muted)}
+.cap a{margin-left:auto;font-size:12px;font-weight:700;color:var(--coral);text-decoration:none;white-space:nowrap}
+.frame{width:100%;max-width:390px;background:#111;border-radius:30px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.frame iframe{width:100%;height:720px;border:0;border-radius:20px;background:#fff;display:block}
+.note{max-width:1240px;margin:0 auto;padding:0 20px 50px;color:var(--faint);font-size:12px;line-height:1.6}
+@media(min-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .top h1{font-size:30px}
+}
+@media(min-width:1140px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><span class="dot"></span> Tripx</div>
+  <h1>화면 한눈에 보기</h1>
+  <p>목업 화면들을 한 페이지에서 폰 프레임으로 모아 봅니다. 각 화면은 실제 파일을 그대로 띄운 거라, 안에서 드래그·탭도 동작합니다. 오른쪽 "전체로 열기"를 누르면 그 화면만 크게 열립니다.</p>
+  <div class="flow">흐름: 홈 → 지역 → 여행 상세 → 만들기 → 마이</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="note">
+  구버전·실험본(tanzania.html · tanzania-v2.html · explore-map.html)은 갤러리에서 뺐습니다.<br>
+  ※ 브라우저에 따라 로컬 파일을 프레임 안에 못 띄우는 경우가 있는데(주로 크롬 보안정책), 그럴 땐 각 카드의 "전체로 열기"로 보면 됩니다.
+</div>
+
+<script>
+  const screens=[
+    {file:'home.html',            n:'홈',        f:'지도 히어로 + 경험 태그 + 피드'},
+    {file:'destination.html',     n:'지역 · 탄자니아', f:'기본정보 + 그 지역 여행 + 꿀팁'},
+    {file:'destination-italy.html',n:'지역 · 이탈리아', f:'지역 페이지 다른 예시'},
+    {file:'tanzania-v3.html',     n:'여행 상세', f:'트레일러 커버 + 일정 + 예산(블러)'},
+    {file:'create.html',          n:'만들기',    f:'계획/여행중/완료 · 탭 · 캘린더'},
+    {file:'profile.html',         n:'마이',      f:'내 여행 / 저장 / 담아간 것'},
+  ];
+  document.getElementById('grid').innerHTML=screens.map(s=>`
+    <div class="card">
+      <div class="cap"><span class="n">${s.n}</span><span class="f">${s.f}</span><a href="${s.file}" target="_blank" rel="noopener">전체로 열기 ↗</a></div>
+      <div class="frame"><iframe src="${s.file}" loading="lazy" title="${s.n}"></iframe></div>
+    </div>`).join('');
+</script>
+</body>
+</html>
