@@ -47,6 +47,7 @@ AI/번역투 빼고 사람처럼. 금지: "~를 통해/~에 대해/가지고 있
 - 집에서 처음: `git clone https://github.com/GIT-SUNGWONCHO/travel_community.git`
 - 작업 시작 전: `git pull` / 끝: `git add -A && git commit -m "..." && git push`
 - Claude Code 없이도: design-draft/*.html은 브라우저로 그냥 열림(무료). 편집은 claude.ai 무료 채팅에 이 문서 + 파일 붙여넣기.
+- **세션 시작 훅**: `.claude/hooks/session-start.sh` 가 세션 열릴 때마다 자동 실행 → 브랜치·최근 커밋·작업트리·"다음 할 일"을 불러와 넣는다. 그래서 매번 "진행상황 알려줘"를 안 쳐도 이어서 시작된다. 웹·로컬 PC 둘 다 동작. 다음 할 일 목록을 바꾸면 훅 출력도 자동으로 따라온다.
 
 ## 자매 프로젝트
 ../africa_journey = 쇼케이스 1호 + 데이터 시드(stories/places/itinerary/costs/tips). 탄자니아 콘텐츠 출처.
