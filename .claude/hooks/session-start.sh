@@ -23,3 +23,8 @@ echo
 echo "── PROGRESS.md · 다음 할 일 ──"
 next="$(sed -n '/^## 다음 할 일/,/^## /p' PROGRESS.md 2>/dev/null | sed '1d;/^## /d')"
 echo "${next:-(PROGRESS.md 에서 '다음 할 일' 섹션을 찾지 못함 — 파일을 직접 열어봐라)}"
+echo
+echo "── 이 세션을 여는 방식 (Claude 에게) ──"
+echo "위 내용으로 사용자에게 2~3줄 간단 요약을 먼저 건네라(브랜치·최근 작업·다음 할 일 핵심)."
+echo "그다음 심층 분석(① 개요 ② 구현된 기능 ③ 미완성·문제점 ④ 다음 작업 추천)을 지금 할지 물어봐라."
+echo "사용자가 원한다고 답하기 전에는 심층 분석을 시작하지 마라. 말투는 PROGRESS.md 의 Humanize KR 규칙을 따른다."
