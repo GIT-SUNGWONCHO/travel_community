@@ -25,6 +25,7 @@
 - **킬러 = AI 생성이 아니라 블록조립 템플릿 + 멀티프레임 트레일러(렌더, 유료 AI 아님 / Remotion·ffmpeg).** africa_journey의 마법 대부분이 LLM 아닌 ffmpeg였음.
 
 ## 만든 화면 (design-draft/, 브라우저로 더블클릭하면 열림)
+- **index.html** — 화면 한눈에 보기. 6개 목업을 폰 프레임으로 한 페이지에 모아 봄. 화면 다 열어보기 귀찮을 때 이거 하나만 열면 됨.
 - **home.html** — 홈. 평면 세계지도 히어로(드래그·핀→지역) + 경험 태그 + Editor's Pick + 피드. 반응형(모바일 하단탭바 / 데스크톱 상단내비).
 - **destination.html** — 지역 페이지(탄자니아). 기본정보 + 그 지역 여행 + 꿀팁.
 - **destination-italy.html** — 지역 페이지(이탈리아).
