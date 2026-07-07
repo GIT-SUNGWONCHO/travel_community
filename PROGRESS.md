@@ -33,6 +33,10 @@
 - **create.html** — 만들기(현재 샘플=탄자니아, 모바일). 모드(계획중/여행중/완료) + 계획탭(위시·일정 캘린더·항공·예산·준비물·문서).
 - **profile.html** — 마이. 내 여행/저장/담아간 것.
 
+**화면 미리보기(폰에서 실제로 만져보기):** PC면 design-draft/index.html 더블클릭. 폰이면 아래를 브라우저로 열면 드래그·이동 다 된다(githack — 확인창 뜨면 "Open the page" 누르면 됨).
+- 전체 흐름: https://raw.githack.com/GIT-SUNGWONCHO/travel_community/main/design-draft/home.html
+- 6개 한눈에(갤러리): https://raw.githack.com/GIT-SUNGWONCHO/travel_community/main/design-draft/index.html
+
 ## 다음 할 일
 - [ ] 사용자가 만든 **실제 탄자니아 멀티프레임 트레일러** → tanzania-v3.html 커버에 넣기.
 - [ ] 화면들 추가 다듬기(위시→캘린더 드래그, 톤 미세조정).
