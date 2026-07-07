@@ -25,7 +25,6 @@
 - **킬러 = AI 생성이 아니라 블록조립 템플릿 + 멀티프레임 트레일러(렌더, 유료 AI 아님 / Remotion·ffmpeg).** africa_journey의 마법 대부분이 LLM 아닌 ffmpeg였음.
 
 ## 만든 화면 (design-draft/, 브라우저로 더블클릭하면 열림)
-- **index.html** — 화면 한눈에 보기. 6개 목업을 폰 프레임으로 한 페이지에 모아 봄. 화면 다 열어보기 귀찮을 때 이거 하나만 열면 됨.
 - **home.html** — 홈. 평면 세계지도 히어로(드래그·핀→지역) + 경험 태그 + Editor's Pick + 피드. 반응형(모바일 하단탭바 / 데스크톱 상단내비).
 - **destination.html** — 지역 페이지(탄자니아). 기본정보 + 그 지역 여행 + 꿀팁.
 - **destination-italy.html** — 지역 페이지(이탈리아).
@@ -33,9 +32,8 @@
 - **create.html** — 만들기(현재 샘플=탄자니아, 모바일). 모드(계획중/여행중/완료) + 계획탭(위시·일정 캘린더·항공·예산·준비물·문서).
 - **profile.html** — 마이. 내 여행/저장/담아간 것.
 
-**화면 미리보기(폰에서 실제로 만져보기):** PC면 design-draft/index.html 더블클릭. 폰이면 아래를 브라우저로 열면 드래그·이동 다 된다(githack — 확인창 뜨면 "Open the page" 누르면 됨).
-- 전체 흐름: https://raw.githack.com/GIT-SUNGWONCHO/travel_community/main/design-draft/home.html
-- 6개 한눈에(갤러리): https://raw.githack.com/GIT-SUNGWONCHO/travel_community/main/design-draft/index.html
+**화면 미리보기(폰에서 실제로 만져보기):** 아래를 폰 브라우저로 열면 드래그·이동 다 된다(githack — 확인창 뜨면 "Open the page" 누르면 됨). PC면 design-draft/*.html 을 그냥 더블클릭.
+- 홈부터 흐름대로: https://raw.githack.com/GIT-SUNGWONCHO/travel_community/main/design-draft/home.html
 
 ## 다음 할 일
 - [ ] 사용자가 만든 **실제 탄자니아 멀티프레임 트레일러** → tanzania-v3.html 커버에 넣기.
