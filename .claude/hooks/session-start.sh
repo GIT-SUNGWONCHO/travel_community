@@ -34,8 +34,8 @@ else
 fi
 echo
 echo "── 화면 미리보기(폰) ──"
-echo "폰에서 목업 만져보기: https://raw.githack.com/GIT-SUNGWONCHO/travel_community/main/design-draft/home.html"
-echo "(확인창 뜨면 'Open the page'. PC면 design-draft/*.html 더블클릭.)"
+echo "폰에서 목업 만져보기: https://git-sungwoncho.github.io/travel_community/ (홈으로 자동이동)"
+echo "(GitHub Pages · 확인창 없음. PC면 design-draft/*.html 더블클릭.)"
 echo
 echo "── 이 세션을 여는 방식 (Claude 에게) ──"
 echo "위 내용으로 사용자에게 2~3줄 간단 요약을 먼저 건네라(브랜치·최근 작업·다음 할 일 핵심)."
